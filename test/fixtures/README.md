@@ -31,3 +31,5 @@ Controlled variants may be added only with a note documenting the exact byte-lev
   in the parser's visibility decision.
 
 - `virtual/SugarShack-20261220-01.zcf`: unmodified December 20 Sugar Shack configuration; 113 circuits, SSB Operation 2 (ID 122) with eight shared physical outputs plus dedicated virtual output module 18/channel 32, and the custom category SignalkCategory.
+
+- `virtual/SugarShack-20261221-03.zcf`: unmodified December 21 configuration (SHA-256 `efe23be727602c56a799a304ef750fe3a460aae0900e96d15bb3078466346e9d`); 112 circuits, final SSB Operation (ID 122), custom categories Virtual and Empty Category separated by an undefined slot. Seven Virtual members, three display-visible; four solar charger CHG circuits remain hidden.

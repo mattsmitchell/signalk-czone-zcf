@@ -23,6 +23,25 @@ assert.deepStrictEqual(ssb.virtual.outputs.map(o => [o.module, o.channel]), [[18
 assert.deepStrictEqual(parseCircuits(sugar).find(c => c.id === 122).userSubCategories, ['SignalkCategory'])
 assert.deepStrictEqual(parseCircuitTable(sugar).records.find(c => c.id === 122).userSubCategories, ['SignalkCategory'])
 
+// Final December configuration: a deliberately blank slot between named categories,
+// and category membership that does not imply display eligibility.
+const latest = parse(read('virtual/SugarShack-20261221-03.zcf'))
+assert.deepStrictEqual(latest.userDefinedCategories, ['Virtual', null, 'Empty Category', null, null])
+assert.strictEqual(latest.circuits.length, 112)
+const virtual = latest.circuits.filter(c => c.categories.userDefined.includes('Virtual'))
+assert.deepStrictEqual(virtual.map(c => c.name), [
+  'In Marina', 'Shower Time', 'Solar Arch Port Charger CHG', 'Solar Arch Stbd Charger CHG',
+  'Solar Port Charger CHG', 'Solar Stbd Charger CHG', 'SSB Operation'
+])
+assert.deepStrictEqual(virtual.filter(c => c.showInCircuitList).map(c => c.name),
+  ['In Marina', 'Shower Time', 'SSB Operation'])
+assert(virtual.filter(c => !c.showInCircuitList).every(c => !c.display.onDisplay))
+assert(!latest.circuits.some(c => c.categories.userDefined.includes('Empty Category')))
+const finalSsb = latest.circuits.filter(c => /^SSB Operation/.test(c.name))
+assert.deepStrictEqual(finalSsb.map(c => [c.id, c.name]), [[122, 'SSB Operation']])
+assert.strictEqual(finalSsb[0].outputs.length, 9)
+assert.deepStrictEqual(finalSsb[0].virtual.outputs.map(o => [o.module, o.channel]), [[18, 32]])
+
 const citron = parse(read('Sel-Citron-02.04.25.zcf'))
 assert.deepStrictEqual(citron.userDefinedCategories, ['Telecommunications', null, null, null, null])
 assert.deepStrictEqual(citron.circuits.filter(c => c.categories.userDefined.includes('Telecommunications')).map(c => c.name),
