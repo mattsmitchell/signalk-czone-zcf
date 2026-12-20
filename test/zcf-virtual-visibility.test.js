@@ -72,7 +72,7 @@ assert.strictEqual(build([output(1, 2)]).showInCircuitList, false)
 // Compare every pre-existing fixture with the visibility formula on main.
 // Assert per-circuit values AND aggregate visible/hidden counts; no previously
 // visible or hidden circuits should change when this feature is introduced.
-// The original fixture tests and their fixed seven-file corpus remain intact.
+// Include The Pad, verified against the pre-change main branch.
 const fixtures = path.join(__dirname, 'fixtures')
 const existingFiles = fs.readdirSync(fixtures).filter(file => file.endsWith('.zcf')).sort()
 assert.deepStrictEqual(existingFiles, [
@@ -82,7 +82,8 @@ assert.deepStrictEqual(existingFiles, [
   'Persevere-14.07.25.zcf',
   'Sel-Citron-02.04.25.zcf',
   'SugarShack-20260927-01.zcf',
-  'TestBench.zcf'
+  'TestBench.zcf',
+  'The Pad 04.08.26.zcf'
 ])
 
 // Expected counts from the main-branch visibility behavior, captured before
@@ -94,7 +95,8 @@ const baselineCounts = {
   'Persevere-14.07.25.zcf': { visible: 40, hidden: 18 },
   'Sel-Citron-02.04.25.zcf': { visible: 88, hidden: 14 },
   'SugarShack-20260927-01.zcf': { visible: 102, hidden: 8 },
-  'TestBench.zcf': { visible: 6, hidden: 0 }
+  'TestBench.zcf': { visible: 6, hidden: 0 },
+  'The Pad 04.08.26.zcf': { visible: 57, hidden: 19 }
 }
 
 for (const file of existingFiles) {

@@ -13,6 +13,7 @@ Current corpus:
 - `Meitaki-07.04.25.zcf`
 - `Meitaki-2026-10-15.zcf`: the same boat re-saved by a newer Configuration Tool (October 2026). Signal-input records are 6 bytes shorter (no `00 00 00 00 ff ff` before the name) and status-table records 1 byte longer (18-byte header); 123 circuits and 7 modes as listed by its owner's Configuration Tool.
 - `SugarShack-20260927-01.zcf`
+- `The Pad 04.08.26.zcf`: unmodified 12,028-byte August configuration (SHA-256 `e89d77600b54f07d0a339751c2ad4e34346a451fc05afb540a10c8f6c55a2431`); 76 parsed circuits, 57 visible, 19 hidden, 11 virtual-only, 16 signal inputs (9 switches), 2 modes, 12 modules. Visibility and mappings checked against main.
 
 Controlled variants may be added only with a note documenting the exact byte-level change and its purpose.
 
@@ -28,3 +29,5 @@ Controlled variants may be added only with a note documenting the exact byte-lev
   original seven-file root corpus unchanged, including the exact-file-list
   assertion in `test/fixtures.test.js`. No vessel or circuit name is used
   in the parser's visibility decision.
+
+- `virtual/SugarShack-20261220-01.zcf`: unmodified December 20 Sugar Shack configuration; 113 circuits, SSB Operation 2 (ID 122) with eight shared physical outputs plus dedicated virtual output module 18/channel 32, and the custom category SignalkCategory.

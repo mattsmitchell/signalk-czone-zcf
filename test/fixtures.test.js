@@ -4,7 +4,7 @@ const fs = require('fs')
 const path = require('path')
 const { parse, parseCircuitTable, buildCircuitModel } = require('../')
 
-const expected = ['Compass-Rose-28.06.26.zcf', 'Meitaki-07.04.25.zcf', 'Meitaki-2026-10-15.zcf', 'Persevere-14.07.25.zcf', 'Sel-Citron-02.04.25.zcf', 'SugarShack-20260927-01.zcf', 'TestBench.zcf']
+const expected = ['Compass-Rose-28.06.26.zcf', 'Meitaki-07.04.25.zcf', 'Meitaki-2026-10-15.zcf', 'Persevere-14.07.25.zcf', 'Sel-Citron-02.04.25.zcf', 'SugarShack-20260927-01.zcf', 'TestBench.zcf', 'The Pad 04.08.26.zcf']
 const dir = path.join(__dirname, 'fixtures')
 
 assert.deepStrictEqual(fs.readdirSync(dir).filter(f => f.endsWith('.zcf')).sort(), expected)
@@ -40,6 +40,19 @@ for (const file of expected) {
   assert(commandDeviceId, file + ': no unused CZone command device ID')
   assert(!used.has(commandDeviceId), file + ': command device ID collides with module table')
   assert.strictEqual(commandDeviceId, Math.min(...available), file)
+
+  if (file === 'The Pad 04.08.26.zcf') {
+    assert.strictEqual(parsed.vesselName, 'The Pad 04.08.26')
+    assert.strictEqual(parsed.circuits.length, 76)
+    assert.strictEqual(parsed.modules.length, 12)
+    assert.deepStrictEqual(parsed.modes.map(m => m.name), ['Away', 'Onboard'])
+    assert.deepStrictEqual(parsed.userDefinedCategories, Array(5).fill(null))
+    assert.strictEqual(parsed.signalInputs.inputs.length, 16)
+    assert.strictEqual(parsed.signalInputs.inputs.filter(i => i.type === 'switch').length, 9)
+    assert.strictEqual(parsed.circuits.filter(c => c.virtual.virtualOnly).length, 11)
+    const fwf = parsed.circuits.find(c => c.name === 'Watermaker - FWF')
+    assert.deepStrictEqual([fwf.statusModule, fwf.statusBit, fwf.statusSource], [16, 4, 'status-output'])
+  }
 
   if (file === 'Sel-Citron-02.04.25.zcf') {
     const bilge = parsed.circuits.find(c => c.name === 'Bilge Buzzer - Port')
