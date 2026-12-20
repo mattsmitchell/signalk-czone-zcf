@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-beta.4
+
+- Decode the five user-defined category names from the length-prefixed ZCF table after the backlight zones. Resolve assigned names while preserving category bits and unnamed-slot fallbacks.
+- Add December Sugar Shack, Sel Citron and Meitaki name/assignment coverage and malformed-table regression checks.
+
 ## 0.1.0-beta.3
 
 - Show virtual-only circuits in the app-facing circuit list when they have exactly one virtual output and an explicit All Display Interfaces control; preserve physical-circuit visibility.

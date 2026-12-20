@@ -28,3 +28,5 @@ Controlled variants may be added only with a note documenting the exact byte-lev
   original seven-file root corpus unchanged, including the exact-file-list
   assertion in `test/fixtures.test.js`. No vessel or circuit name is used
   in the parser's visibility decision.
+
+- `virtual/SugarShack-20261220-01.zcf`: unmodified December 20 Sugar Shack configuration; 113 circuits, SSB Operation 2 (ID 122) with eight shared physical outputs plus dedicated virtual output module 18/channel 32, and the custom category SignalkCategory.
